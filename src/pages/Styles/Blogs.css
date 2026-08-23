@@ -1,0 +1,131 @@
+.blogs-page {
+  min-height: calc(100vh - 64px);
+  background: #f5f7fa;
+  padding: 40px 30px;
+}
+
+.blogs-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.blogs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.blogs-header h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+  color: #111827;
+}
+
+.blogs-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.create-blog-btn {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.create-blog-btn:hover {
+  background: #1d4ed8;
+}
+
+.blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.blog-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.blog-content {
+  padding: 22px;
+}
+
+.blog-category {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.blog-card h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #111827;
+}
+
+.blog-card p {
+  margin: 0 0 20px;
+  color: #6b7280;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.blog-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 15px;
+  border-top: 1px solid #e5e7eb;
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .blogs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .blogs-page {
+    padding: 25px 15px;
+  }
+
+  .blogs-header {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .blogs-header h1 {
+    font-size: 26px;
+  }
+
+  .blogs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .create-blog-btn {
+    padding: 9px 12px;
+  }
+}
