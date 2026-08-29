@@ -1,6 +1,6 @@
-import { Link, useNavigate } from "react-router-dom"
-import './Styles/Auth.css';
-import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import "./Styles/Auth.css";
+import { useState, type SyntheticEvent } from "react";
 import { createUser, loginUser } from "../services/authService";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { type LoginForm } from "../types/user";
@@ -14,6 +14,7 @@ export function Login() {
     handleSubmit,
     formState: { errors, isSubmitting }
   } = useForm<LoginForm>();
+
   const onSubmit: SubmitHandler<LoginForm> = async (data) => {
     setError("");
     try {
@@ -27,6 +28,7 @@ export function Login() {
       setError("An unexpected error occurred. Please try again.");
     }
   };
+
   return (
     <div className="auth-page">
       <div className="auth-card">
@@ -34,7 +36,9 @@ export function Login() {
           <h1>Welcome Back</h1>
           <p>Login to continue to your account</p>
         </div>
+
         {error && <div className="error-message">{error}</div>}
+
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className="form-group">
             <label htmlFor="email">Email</label>
@@ -46,12 +50,13 @@ export function Login() {
                 required: "Email is required",
                 pattern: {
                   value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                  message: "Invalid email address"
-                }
+                  message: "Invalid email address",
+                },
               })}
             />
             {errors.email && <span className="field-error">{errors.email.message}</span>}
           </div>
+
           <div className="form-group">
             <label htmlFor="password">Password</label>
             <input
@@ -62,16 +67,18 @@ export function Login() {
                 required: "Password is required",
                 minLength: {
                   value: 6,
-                  message: "Password must be at least 6 characters"
-                }
+                  message: "Password must be at least 6 characters",
+                },
               })}
             />
             {errors.password && <span className="field-error">{errors.password.message}</span>}
           </div>
+
           <button type="submit" className="auth-button" disabled={isSubmitting}>
             {isSubmitting ? "Logging in..." : "Login"}
           </button>
         </form>
+
         <div className="auth-footer">
           <p>
             Don't have an account? <Link to="/signup">Sign Up</Link>
@@ -82,20 +89,51 @@ export function Login() {
   );
 }
 
-
-
-
 export function SignUp() {
+  const [error, setError] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const navigate = useNavigate();
 
-async function handleSubmit(data: FormData) {
-    let name = data.get("name")?.toString() ?? "";
-    let email = data.get("email")?.toString() ?? "";
-    let password = data.get("password")?.toString() ?? "";
-    let confirmPass = data.get("confirmPassword")?.toString() ?? "";
-    console.log(email)
-    let user = await createUser(name, email, password, confirmPass);
-    console.log(user)
+  async function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError("");
+
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get("name")?.toString().trim() ?? "";
+    const email = formData.get("email")?.toString().trim() ?? "";
+    const password = formData.get("password")?.toString() ?? "";
+    const confirmPass = formData.get("confirmPassword")?.toString() ?? "";
+
+    if (!name || !email || !password || !confirmPass) {
+      setError("Please fill in all fields.");
+      return;
+    }
+
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
+
+    if (password !== confirmPass) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await createUser(name, email, password, confirmPass);
+      if (response && response.success) {
+        navigate("/blogs");
+      } else {
+        setError(response?.message || "Failed to create account.");
+      }
+    } catch (err: any) {
+      setError("An unexpected error occurred. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
+
   return (
     <div className="auth-page">
       <div className="auth-card">
@@ -104,7 +142,10 @@ async function handleSubmit(data: FormData) {
           <p>Sign up to get started</p>
         </div>
 
-        <form action={handleSubmit} method="POST">
+        {/* Error Message Display Area */}
+        {error && <div className="error-message">{error}</div>}
+
+        <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="name">Full Name</label>
             <input
@@ -145,8 +186,8 @@ async function handleSubmit(data: FormData) {
             />
           </div>
 
-          <button type="submit" className="auth-button">
-            Create Account
+          <button type="submit" className="auth-button" disabled={isSubmitting}>
+            {isSubmitting ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 
@@ -159,4 +200,3 @@ async function handleSubmit(data: FormData) {
     </div>
   );
 }
-

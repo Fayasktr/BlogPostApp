@@ -52,9 +52,9 @@ export async function getUserBlogs(userId:string): Promise<Blog[]> {
         });
         return userBlogs;
     }catch(e){
-
+        console.error("Error fetching user blogs:", e);
+        return [];
     }
-
 }
 
 export async function  createBlog(blogData:Omit<Blog,"id">) {

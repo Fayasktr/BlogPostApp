@@ -19,6 +19,8 @@ export async function createUser(name: string, email: string, password: string, 
         if (e.code == "auth/email-already-in-use") {
             console.log("Email already registred");
             return { success: false, message: "Email already registred" };
+        }else{
+            return { success: false, message: e.message || "Failed to create account" };
         }
     }
 }

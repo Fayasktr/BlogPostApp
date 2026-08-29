@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Styles/NotFound.css";
 
 function NotFound() {
@@ -13,9 +14,7 @@ function NotFound() {
           The page you're looking for doesn't exist or may have been moved.
         </p>
 
-        <a href="/blogs" className="not-found-btn">
-          Go to Blogs
-        </a>
+        <Link to="/blogs" className="not-found-btn">Go to Blogs</Link>
       </div>
     </div>
   );
